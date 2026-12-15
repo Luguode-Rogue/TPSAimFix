@@ -3,11 +3,11 @@
 #include <atomic>
 
 struct Options {
-    bool apply{true}, display{}, aimOnly{}, both{true}, impacts{true}, details{};
+    bool apply{true}, display{}, aimOnly{}, both{}, impacts{}, details{};
     unsigned char halfMeters{10};
-    unsigned char reticle:1 {};
+    unsigned char reticle:1 {1};
     unsigned char reticleAimOnly:1 {};
-    unsigned char reticleAlways:1 {};
+    unsigned char reticleAlways:1 {1};
     unsigned char reserved:5 {};
     float distance() const { return halfMeters * 0.5f; }
 };

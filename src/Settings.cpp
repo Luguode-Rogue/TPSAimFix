@@ -30,9 +30,9 @@ void ReloadSettings()
     };
     if (number("bReset",0,file)==1) {
         write("bApplyCorrection","1"); write("fNearMeters","5.0");
-        write("bImpactReticle","0"); write("bReticleAimOnly","0"); write("bReticleAlways","0");
-        write("bDisplay","0"); write("bAimOnly","0"); write("bBoth","1");
-        write("bImpacts","1"); write("bDetails","0");
+        write("bImpactReticle","1"); write("bReticleAimOnly","0"); write("bReticleAlways","1");
+        write("bDisplay","0"); write("bAimOnly","0"); write("bBoth","0");
+        write("bImpacts","0"); write("bDetails","0");
         if (!invalid) write("bReset","0");
     } else {
         float on = number("bApplyCorrection",-1,file);
@@ -41,13 +41,13 @@ void ReloadSettings()
             if (!invalid && on==0) write("bApplyCorrection","0");
         }
         next.apply=on==1;
-        next.reticle=number("bImpactReticle",0,file)==1;
+        next.reticle=number("bImpactReticle",next.reticle,file)==1;
         next.reticleAimOnly=number("bReticleAimOnly",0,file)==1;
-        next.reticleAlways=number("bReticleAlways",0,file)==1;
+        next.reticleAlways=number("bReticleAlways",next.reticleAlways,file)==1;
         next.display=number("bDisplay",0,file)==1;
         next.aimOnly=number("bAimOnly",0,file)==1;
-        next.both=number("bBoth",1,file)==1;
-        next.impacts=number("bImpacts",1,file)==1;
+        next.both=number("bBoth",next.both,file)==1;
+        next.impacts=number("bImpacts",next.impacts,file)==1;
         next.details=number("bDetails",0,file)==1;
         float d=number("fNearMeters",5,file,true);
         if (!invalid) next.halfMeters=static_cast<unsigned char>(2*d);

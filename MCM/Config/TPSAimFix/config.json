@@ -60,7 +60,7 @@
           "id": "bReticleAlways:Main",
           "type": "switcher",
           "text": "重合时仍显示",
-          "help": "默认在落点接近主准星时隐藏，近处受阻时仍显示。没有预测碰撞点时始终隐藏。",
+          "help": "默认开启。关闭后，落点接近主准星时隐藏圆环，近处受阻时仍显示。没有预测碰撞点时始终隐藏。",
           "valueOptions": {
             "sourceType": "ModSettingBool"
           }
@@ -128,7 +128,7 @@
           "id": "bReset:Main",
           "type": "switcher",
           "text": "重置本模组全部选项",
-          "help": "开启后关闭暂停菜单执行一次。启用瞄准修正，距离恢复为 5 米，关闭落点准星和调试弹道。",
+          "help": "开启后关闭暂停菜单执行一次。距离恢复为 5 米，开启瞄准修正、落点副准星和重合显示，其余开关关闭。",
           "valueOptions": {
             "sourceType": "ModSettingBool"
           }
@@ -192,7 +192,7 @@
           "id": "bReticleAlways:Main",
           "type": "switcher",
           "text": "Show When Aligned",
-          "help": "By default the ring hides near the crosshair unless obstructed. It always hides when no impact is predicted.",
+          "help": "On by default. Turn off to hide the ring near the crosshair unless obstructed. It always hides when no impact is predicted.",
           "valueOptions": {
             "sourceType": "ModSettingBool"
           }
@@ -260,7 +260,7 @@
           "id": "bReset:Main",
           "type": "switcher",
           "text": "Reset All Mod Settings",
-          "help": "Enable and close the pause menu to reset once. Aim correction on, distance 5 meters, impact reticle and debug overlay off.",
+          "help": "Enable and close the pause menu to reset once. Restores 5 meters and enables aim correction, the impact reticle and Show When Aligned. All other switches turn off.",
           "valueOptions": {
             "sourceType": "ModSettingBool"
           }
@@ -324,7 +324,7 @@
           "id": "bReticleAlways:Main",
           "type": "switcher",
           "text": "Показывать при совпадении",
-          "help": "Обычно кольцо скрывается рядом с основным прицелом, если рядом нет преграды. Без прогнозируемого попадания кольцо всегда скрыто.",
+          "help": "По умолчанию включено. Если отключить, кольцо скрывается при совпадении с прицелом, кроме случаев, когда рядом есть преграда. Без прогнозируемого попадания кольцо всегда скрыто.",
           "valueOptions": {
             "sourceType": "ModSettingBool"
           }
@@ -392,7 +392,7 @@
           "id": "bReset:Main",
           "type": "switcher",
           "text": "Сбросить все настройки мода",
-          "help": "Включите и закройте меню паузы для однократного сброса. Коррекция включится, дистанция вернётся к 5 м, дополнительный прицел и отладка отключатся.",
+          "help": "Включите и закройте меню паузы для однократного сброса. Дистанция вернётся к 5 м. Включатся коррекция, дополнительный прицел и показ при совпадении. Остальные параметры отключатся.",
           "valueOptions": {
             "sourceType": "ModSettingBool"
           }
