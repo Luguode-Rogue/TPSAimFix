@@ -1,5 +1,9 @@
 #pragma once
 
+#include <F4SE/Impl/PCH.h>
+#include <F4SE/API.h>
+#include <F4SE/Interfaces.h>
+#include <F4SE/Version.h>
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #define _CRT_SECURE_NO_WARNINGS
@@ -19,5 +23,4 @@ using SInt64 = std::int64_t;
 using Float32 = float;
 using Float64 = double;
 
-#include "f4se/PluginAPI.h"
-#include "f4se_common/f4se_version.h"
+using GFxMovieView = Scaleform::GFx::Movie;

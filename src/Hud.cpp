@@ -6,14 +6,9 @@
 #include <algorithm>
 #include <cctype>
 
-class ITaskDelegate {
-public:
-    virtual ~ITaskDelegate()=default;
-    virtual void Run()=0;
-};
 namespace {
 using V=GFxValue;
-F4SETaskInterface* tasks{};
+const F4SE::TaskInterface* tasks{};
 std::atomic<bool> queued{}, settingsDirty{};
 std::atomic<GFxMovieView*> hud{};
 std::mutex frameLock;
@@ -35,7 +30,7 @@ bool inMenu() {
     auto ui=*reinterpret_cast<char**>(Engine::Base()+Offsets::g_ui);
     return !ui || *reinterpret_cast<unsigned*>(ui+0x1E0)!=0;
 }
-struct Update final:ITaskDelegate {
+struct Update final:F4SE::ITaskDelegate {
     unsigned generation=epoch.load();
     void Run() override {
         auto s=options.load();
@@ -353,7 +348,7 @@ void tick(GFxMovieView* view) {
 struct Handler final:Callback {
     void invoke(Args* args) override { tick(args->view); }
 } handler;
-bool attach(GFxMovieView* view,V*) {
+bool attach(GFxMovieView* view,Scaleform::GFx::Value*) {
     Movie movie(view);
     V root,info,url;
     if(!movie.get("root",root) || !root.get("loaderInfo",info) || !info.get("url",url)) {
@@ -374,18 +369,18 @@ bool attach(GFxMovieView* view,V*) {
     else failure("HUD enterFrame registration failed");
     return true;
 }
-void message(F4SEMessagingInterface::Message* msg) {
-    using M=F4SEMessagingInterface;
-    if(msg->type==M::kMessage_PreLoadGame) { loading=true; invalidate(); }
-    if(msg->type==M::kMessage_PostLoadGame || msg->type==M::kMessage_NewGame || msg->type==M::kMessage_GameLoaded) {
+void message(F4SE::MessagingInterface::Message* msg) {
+    using M=F4SE::MessagingInterface;
+    if(msg->type==M::kPreLoadGame) { loading=true; invalidate(); }
+    if(msg->type==M::kPostLoadGame || msg->type==M::kNewGame || msg->type==M::kGameLoaded) {
         invalidate(); settingsDirty=true; loading=false;
     }
 }
 }
-bool RegisterHud(const F4SEInterface* api) {
-    tasks=static_cast<F4SETaskInterface*>(api->QueryInterface(kInterface_Task));
-    auto flash=static_cast<F4SEScaleformInterface*>(api->QueryInterface(kInterface_Scaleform));
-    auto messages=static_cast<F4SEMessagingInterface*>(api->QueryInterface(kInterface_Messaging));
-    return tasks && messages && flash && messages->RegisterListener(api->GetPluginHandle(),"F4SE",message) &&
-        flash->Register("TPSAimFix",attach);
+bool RegisterHud() {
+    tasks = F4SE::GetTaskInterface();
+    const auto flash = F4SE::GetScaleformInterface();
+    const auto messages = F4SE::GetMessagingInterface();
+    return tasks && messages && flash && messages->RegisterListener(message) &&
+        flash->Register("TPSAimFix", attach);
 }

@@ -17,7 +17,7 @@ inline std::atomic<unsigned> epoch{};
 inline std::atomic<bool> loading{}, badSettings{};
 void ReloadSettings();
 void WatchSettings();
-bool RegisterHud(const F4SEInterface* api);
+bool RegisterHud();
 void BeginGroup(Engine::LaunchDataView*);
 void* CaptureLaunch(unsigned*, Engine::LaunchDataView*, void*, void*);
 inline constexpr float unitsPerMeter = 69.99125F;

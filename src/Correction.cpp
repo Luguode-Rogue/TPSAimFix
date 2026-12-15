@@ -193,7 +193,7 @@ namespace
         return true;
     }
 
-    bool Install(const F4SEInterface* f4se)
+    bool Install()
     {
         const auto base = Engine::Base();
         auto* site = reinterpret_cast<std::uint8_t*>(base + Offsets::PlayerFillCall);
@@ -211,13 +211,13 @@ namespace
             return false;
         }
         const auto span = static_cast<SIZE_T>(launch+5-site);
-        auto* pool = static_cast<F4SETrampolineInterface*>(f4se->QueryInterface(kInterface_Trampoline));
-        if (!pool || pool->interfaceVersion < F4SETrampolineInterface::kInterfaceVersion) {
+        auto* pool = F4SE::GetTrampolineInterface();
+        if (!pool || pool->Version() < F4SE::TrampolineInterface::kVersion) {
             Log("TPSAimFix error: F4SE trampoline interface unavailable.");
             return false;
         }
         std::uint8_t jump[]{ 0xFF, 0x25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-        auto* relay = pool->AllocateFromBranchPool(f4se->GetPluginHandle(), 2*sizeof(jump));
+        auto* relay = pool->AllocateFromBranchPool(2*sizeof(jump));
         const auto displacement = reinterpret_cast<std::intptr_t>(relay) -
             reinterpret_cast<std::intptr_t>(site + 5);
         const auto second = reinterpret_cast<std::intptr_t>(relay) + sizeof(jump) - reinterpret_cast<std::intptr_t>(launch+5);
@@ -258,26 +258,15 @@ namespace
     }
 }
 
-extern "C" __declspec(dllexport) bool F4SEPlugin_Query(const F4SEInterface* f4se, PluginInfo* info)
+bool StartPlugin()
 {
-    info->infoVersion = PluginInfo::kInfoVersion;
-    info->name = "TPSAimFix";
-    info->version = 13;
-    return f4se && !f4se->isEditor && f4se->runtimeVersion == RUNTIME_VERSION_1_10_163;
-}
-
-extern "C" __declspec(dllexport) bool F4SEPlugin_Load(const F4SEInterface* f4se)
-{
-    if (!f4se || f4se->isEditor || f4se->runtimeVersion != RUNTIME_VERSION_1_10_163) {
-        return false;
-    }
     config = LoadConfig();
     ReloadSettings();
-    if (!Install(f4se)) {
+    if (!Install()) {
         return false;
     }
     WatchSettings();
-    if (!RegisterHud(f4se)) Log("ERROR: HUD registration failed; trajectory display unavailable.");
+    if (!RegisterHud()) Log("ERROR: HUD registration failed; trajectory display unavailable.");
     Log("TPSAimFix 0.7.2 installed, MCM + Scaleform dual reticle.");
     return true;
 }

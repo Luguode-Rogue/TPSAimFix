@@ -12,7 +12,8 @@ namespace Engine
 {
     inline std::uintptr_t Base()
     {
-        return reinterpret_cast<std::uintptr_t>(::GetModuleHandleW(nullptr));
+        static const auto base = REX::FModule::GetExecutingModule().GetBaseAddress();
+        return base;
     }
 
     inline Vec3 ReadVec3(const void* address)
