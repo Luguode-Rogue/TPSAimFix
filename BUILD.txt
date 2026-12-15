@@ -1,0 +1,7 @@
+TPSAimFix 0.7.2 | Windows x64 | MSVC C++20 | xmake
+From the extracted source directory:
+  xmake f -p windows -a x64 -m release --dev_overlay=n
+  xmake -y
+Place build/windows/x64/release/TPSAimFix.dll under F4SE/Plugins alongside the INI.
+The source package covers the release target only. The historical dev_overlay target and its ImGui sources are excluded.
+PluginAPI.h and f4se_version.h are from the Fallout 4 Script Extender SDK. No game files or F4SE binaries are packaged.

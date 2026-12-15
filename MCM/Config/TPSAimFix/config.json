@@ -1,0 +1,403 @@
+{
+  "modName": "TPSAimFix",
+  "displayName": "第三人称瞄准修正",
+  "minMcmVersion": 2,
+  "pages": [
+    {
+      "pageDisplayName": "设置",
+      "content": [
+        {
+          "type": "section",
+          "text": "第三人称瞄准修正"
+        },
+        {
+          "id": "bApplyCorrection:Main",
+          "type": "switcher",
+          "text": "启用瞄准修正",
+          "help": "关闭后使用原版瞄准，落点副准星和弹道调试仍可独立使用。退出暂停菜单后生效。",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "fNearMeters:Main",
+          "type": "slider",
+          "text": "近距离上限（米）",
+          "help": "上限的 60% 以内从枪口发射，随后平滑过渡，到上限完全采用镜头线。默认 3～5 米。遮挡优先。",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 1,
+            "max": 20,
+            "step": 0.5
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "双准星设置"
+        },
+        {
+          "id": "bImpactReticle:Main",
+          "type": "switcher",
+          "text": "显示落点副准星",
+          "help": "空心圆标记预计落点，近处受阻时加亮。预测计入支持的弹道下落，不含随机散布。",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bReticleAimOnly:Main",
+          "type": "switcher",
+          "text": "仅瞄准时显示",
+          "help": "开启后仅在瞄准时显示副准星。关闭后腰射时也可显示。",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bReticleAlways:Main",
+          "type": "switcher",
+          "text": "重合时仍显示",
+          "help": "默认在落点接近主准星时隐藏，近处受阻时仍显示。没有预测碰撞点时始终隐藏。",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "弹道调试"
+        },
+        {
+          "id": "bDisplay:Main",
+          "type": "switcher",
+          "text": "显示调试弹道",
+          "help": "实时透视调试。红色为原版，绿色为修正。实线为当前选择，虚线为对照。仅改变显示。",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bAimOnly:Main",
+          "type": "switcher",
+          "text": "仅瞄准时显示",
+          "help": "仅限制调试弹道的显示时机，不影响落点副准星。",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bBoth:Main",
+          "type": "switcher",
+          "text": "对比原版与修正弹道",
+          "help": "关闭后仅绘制当前生效的路径。白圈标记镜头中心。",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bImpacts:Main",
+          "type": "switcher",
+          "text": "显示实际弹着",
+          "help": "黄点保留一秒，仅标记能关联的实际碰撞。空心环为预览终点。",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bDetails:Main",
+          "type": "switcher",
+          "text": "显示详细数据",
+          "help": "显示分段、方向夹角和投影偏差。预览不含随机散布。",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "恢复默认设置"
+        },
+        {
+          "id": "bReset:Main",
+          "type": "switcher",
+          "text": "重置本模组全部选项",
+          "help": "开启后关闭暂停菜单执行一次。启用瞄准修正，距离恢复为 5 米，关闭落点准星和调试弹道。",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Settings",
+      "content": [
+        {
+          "type": "section",
+          "text": "Third Person Aim Correction"
+        },
+        {
+          "id": "bApplyCorrection:Main",
+          "type": "switcher",
+          "text": "Enable Aim Correction",
+          "help": "Turn off to keep vanilla aim. The impact reticle and debug overlay still work independently. Changes apply when you close the pause menu.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "fNearMeters:Main",
+          "type": "slider",
+          "text": "Near Distance Limit (meters)",
+          "help": "Within 60% of the limit, fires from the muzzle; then smoothly transitions to fully using the camera line at the limit. Default 3-5 meters. Occlusion takes priority.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 1,
+            "max": 20,
+            "step": 0.5
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Dual Reticle"
+        },
+        {
+          "id": "bImpactReticle:Main",
+          "type": "switcher",
+          "text": "Show Impact Reticle",
+          "help": "The ring marks the predicted impact and brightens near obstructions. It accounts for supported projectile drop but excludes random spread.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bReticleAimOnly:Main",
+          "type": "switcher",
+          "text": "Only While Aiming",
+          "help": "Show the impact reticle only while aiming. Turn off to include hip fire.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bReticleAlways:Main",
+          "type": "switcher",
+          "text": "Show When Aligned",
+          "help": "By default the ring hides near the crosshair unless obstructed. It always hides when no impact is predicted.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Trajectory Debugging"
+        },
+        {
+          "id": "bDisplay:Main",
+          "type": "switcher",
+          "text": "Show Trajectories",
+          "help": "Real-time X-ray debug. Red is vanilla, green is corrected. Solid line is current selection, dashed is comparison. Display only.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bAimOnly:Main",
+          "type": "switcher",
+          "text": "Only While Aiming",
+          "help": "Restrict debug trajectories to aiming. This does not affect the impact reticle.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bBoth:Main",
+          "type": "switcher",
+          "text": "Compare Original and Corrected Paths",
+          "help": "When disabled, only draws the currently active path. White circle marks camera center.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bImpacts:Main",
+          "type": "switcher",
+          "text": "Show Actual Impacts",
+          "help": "Yellow dots last one second, only marking correlatable actual collisions. Hollow rings are preview endpoints.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bDetails:Main",
+          "type": "switcher",
+          "text": "Show Detailed Data",
+          "help": "Shows segments, direction angle, and projection deviation. Preview does not include random spread.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Reset Settings"
+        },
+        {
+          "id": "bReset:Main",
+          "type": "switcher",
+          "text": "Reset All Mod Settings",
+          "help": "Enable and close the pause menu to reset once. Aim correction on, distance 5 meters, impact reticle and debug overlay off.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Настройки",
+      "content": [
+        {
+          "type": "section",
+          "text": "Прицеливание от третьего лица"
+        },
+        {
+          "id": "bApplyCorrection:Main",
+          "type": "switcher",
+          "text": "Включить коррекцию прицеливания",
+          "help": "При отключении используется обычное прицеливание. Дополнительный прицел и отладка работают независимо. Изменения вступают в силу после выхода из меню паузы.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "fNearMeters:Main",
+          "type": "slider",
+          "text": "Граница ближней зоны (м)",
+          "help": "До 60 % заданной дистанции выстрел идёт от ствола, затем плавно смещается к линии камеры. По умолчанию переход занимает от 3 до 5 м. Препятствия имеют приоритет.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 1,
+            "max": 20,
+            "step": 0.5
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Дополнительный прицел"
+        },
+        {
+          "id": "bImpactReticle:Main",
+          "type": "switcher",
+          "text": "Показывать точку попадания",
+          "help": "Кольцо отмечает ожидаемую точку попадания и становится ярче у преграды. Учитывается падение снаряда, если его можно рассчитать. Случайный разброс не учитывается.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bReticleAimOnly:Main",
+          "type": "switcher",
+          "text": "Только при прицеливании",
+          "help": "Отключите, чтобы видеть дополнительный прицел и при стрельбе от бедра.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bReticleAlways:Main",
+          "type": "switcher",
+          "text": "Показывать при совпадении",
+          "help": "Обычно кольцо скрывается рядом с основным прицелом, если рядом нет преграды. Без прогнозируемого попадания кольцо всегда скрыто.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Отладка траектории"
+        },
+        {
+          "id": "bDisplay:Main",
+          "type": "switcher",
+          "text": "Показывать траектории",
+          "help": "Красная линия показывает исходную траекторию, зелёная — скорректированную. Сплошная линия обозначает активную траекторию, пунктирная служит для сравнения.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bAimOnly:Main",
+          "type": "switcher",
+          "text": "Только при прицеливании",
+          "help": "Скрывает линии отладки при стрельбе от бедра. На дополнительный прицел не влияет.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bBoth:Main",
+          "type": "switcher",
+          "text": "Сравнивать обе траектории",
+          "help": "При отключении видна только активная траектория. Белый круг отмечает центр прицела.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bImpacts:Main",
+          "type": "switcher",
+          "text": "Показывать реальные попадания",
+          "help": "Жёлтые точки на секунду отмечают попадания, связанные с выстрелом. Пустые кольца обозначают концы расчётных траекторий.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bDetails:Main",
+          "type": "switcher",
+          "text": "Показывать подробные данные",
+          "help": "Показывает участки траектории, угол между направлениями и смещение на экране. Случайный разброс не учитывается.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Сброс настроек"
+        },
+        {
+          "id": "bReset:Main",
+          "type": "switcher",
+          "text": "Сбросить все настройки мода",
+          "help": "Включите и закройте меню паузы для однократного сброса. Коррекция включится, дистанция вернётся к 5 м, дополнительный прицел и отладка отключатся.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        }
+      ]
+    }
+  ]
+}
