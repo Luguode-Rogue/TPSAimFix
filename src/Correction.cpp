@@ -267,6 +267,6 @@ bool StartPlugin()
     }
     WatchSettings();
     if (!RegisterHud()) Log("ERROR: HUD registration failed; trajectory display unavailable.");
-    Log("TPSAimFix 0.7.2 installed, MCM + Scaleform dual reticle.");
+    Log("TPSAimFix 0.7.3 installed, MCM + Scaleform dual reticle.");
     return true;
 }

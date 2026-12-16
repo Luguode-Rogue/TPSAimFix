@@ -11,7 +11,7 @@ static bool supported(const F4SE::QueryInterface* api)
 
 extern "C" __declspec(dllexport) bool F4SEPlugin_Query(const F4SE::QueryInterface* api, F4SE::PluginInfo* info)
 {
-    *info = { F4SE::PluginInfo::kVersion, "TPSAimFix", 13 };
+    *info = { F4SE::PluginInfo::kVersion, "TPSAimFix", 14 };
     return supported(api);
 }
 

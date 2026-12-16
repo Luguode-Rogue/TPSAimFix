@@ -1,10 +1,14 @@
-# TPSAimFix 0.7.2｜第三人称瞄准修正
+# TPSAimFix 0.7.3｜第三人称瞄准修正
 
 ## 安装与升级
 
 适用于 Windows 版 Fallout 4 1.10.163，配套 F4SE 0.6.23 和 MCM 1.39。不支持次世代运行时。
 
-退出游戏，用 MO2 安装名称含 FO4-1.10.163 的基础版 ZIP，启用后通过 F4SE 启动。无需 ESP。升级时只保留一份生效的 TPSAimFix.dll，停用旧版 DevOverlay 和单独的英文菜单覆盖包。已有个人设置可以保留。Source 压缩包仅供开发者使用。
+退出游戏，用 MO2 安装名称含 CommonLibF4-1.10.163 的基础版 ZIP，启用后通过 F4SE 启动。无需 ESP。升级时只保留一份生效的 TPSAimFix.dll，停用旧版 DevOverlay 和单独的英文菜单覆盖包。已有个人设置可以保留。源码见 https://github.com/Luguode-Rogue/TPSAimFix 。
+
+## 0.7.3 更新
+
+- 内置简体中文、英文和俄文 MCM 设置界面。首次使用或重置后，瞄准修正、落点副准星和重合显示开启，近距离上限为 5 米，弹道调试选项全部关闭。
 
 ## 0.7.2 更新
 
@@ -22,10 +26,10 @@
 
 ## English
 
-Install the FO4-1.10.163 ZIP with MO2. Requires F4SE 0.6.23 and MCM 1.39 for the menu. Disable older standalone translations. Open MCM → 第三人称瞄准修正 → Settings → Dual Reticle → Show Impact Reticle. By default the ring appears during hip fire and aiming, even when aligned with the crosshair. Close the pause menu to apply changes.
+Includes English, Simplified Chinese and Russian MCM settings. Install the CommonLibF4-1.10.163 ZIP with MO2. Requires F4SE 0.6.23 and MCM 1.39 for the menu. Disable older standalone translations. Open MCM → 第三人称瞄准修正 → Settings → Dual Reticle → Show Impact Reticle. By default the ring appears during hip fire and aiming, even when aligned with the crosshair. Close the pause menu to apply changes.
 
 ## Русский
 
-Установите архив FO4-1.10.163 через MO2. Требуется F4SE 0.6.23, для меню — MCM 1.39. Отключите старые отдельные переводы. Откройте MCM → 第三人称瞄准修正 → Настройки → Дополнительный прицел → Показывать точку попадания. По умолчанию кольцо видно при стрельбе от бедра и при прицеливании, даже если оно совпадает с основным прицелом. Закройте меню паузы, чтобы применить изменения.
+Меню MCM доступно на русском, английском и упрощённом китайском. Установите архив CommonLibF4-1.10.163 через MO2. Требуется F4SE 0.6.23, для меню — MCM 1.39. Отключите старые отдельные переводы. Откройте MCM → 第三人称瞄准修正 → Настройки → Дополнительный прицел → Показывать точку попадания. По умолчанию кольцо видно при стрельбе от бедра и при прицеливании, даже если оно совпадает с основным прицелом. Закройте меню паузы, чтобы применить изменения.
 
 English MCM translation based on the contribution by Shadow0fTheWind.

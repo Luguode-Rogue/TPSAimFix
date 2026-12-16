@@ -12,3 +12,6 @@ target("TPSAimFix")
     add_files("Plugin.cpp", "src/*.cpp")
     set_targetdir("dist/F4SE/Plugins")
     add_cxxflags("/utf-8", {force=true})
+    if is_plat("windows") then
+        add_shflags("/PDBALTPATH:TPSAimFix.pdb", {force=true})
+    end

@@ -1,4 +1,4 @@
-CommonLibF4 · 0.7.2 · Fallout 4 1.10.163.0
+CommonLibF4 · 0.7.3 · Fallout 4 1.10.163.0
 
 
 

@@ -1,8 +1,8 @@
-# TPSAimFix 0.7.2 · CommonLibF4
+# TPSAimFix 0.7.3 · CommonLibF4
 
-第三人称瞄准修正，减少第三人称准星与落点偏差。
+第三人称瞄准修正，减少第三人称准星与落点偏差。内置简体中文、英文和俄文 MCM 设置界面。
 
-[下载 MO2 安装包](https://github.com/Luguode-Rogue/TPSAimFix/raw/refs/heads/commonlibf4/Packages/TPSAimFix-0.7.2-CommonLibF4-1.10.163.zip) · [原版源码](https://github.com/Luguode-Rogue/TPSAimFix/tree/main)
+[下载 MO2 安装包](https://www.nexusmods.com/fallout4/mods/112604?tab=files) · [GitHub](https://github.com/Luguode-Rogue/TPSAimFix) · [原版源码](https://github.com/Luguode-Rogue/TPSAimFix/tree/main)
 
 仅支持 Windows x64《辐射 4》1.10.163.0 和 F4SE 0.6.23。请用 MO2 安装 Packages 下的 ZIP，避免同时启用旧版 DLL。未进行游戏内验收。
 
