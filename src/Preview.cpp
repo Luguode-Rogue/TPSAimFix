@@ -128,7 +128,7 @@ void sample(Frame& f, Options settings) {
     if (!f.debug && !f.reticle) return;
     auto process=read(player,0x300);
     Equipped item{};
-    if(!process || !reinterpret_cast<bool(*)(void*,unsigned,Equipped*)>(Engine::Base()+0x713BF0)(process,0,&item)) return;
+    if(!process || !reinterpret_cast<bool(*)(void*,unsigned,Equipped*)>(Engine::Base()+Offsets::GetEquippedWeapon)(process,0,&item)) return;
     auto weapon=item.weapon;
     if (!weapon || read<unsigned char>(weapon,0x1A)!=0x2B) return;
     f.weaponId=Engine::FormId(weapon);
@@ -141,7 +141,7 @@ void sample(Frame& f, Options settings) {
     auto projectile=read(ranged,0);
     if (!projectile && ammo) projectile=read(ammo,0x160);
     if (!projectile || read<unsigned char>(projectile,0x1A)!=0x33) { f.error="弹丸数据不可用"; return; }
-    auto node=reinterpret_cast<void*(*)(void*,unsigned)>(Engine::Base()+0xD979B0)(player,item.index);
+    auto node=reinterpret_cast<void*(*)(void*,unsigned)>(Engine::Base()+Offsets::GetFireNode)(player,item.index);
     if (!node) { f.error="发射节点不可用"; return; }
     if (!Engine::GetWorldCamera(f.camera)) { f.error="镜头投影不可用"; return; }
     Engine::LaunchDataView data{};
@@ -150,12 +150,12 @@ void sample(Frame& f, Options settings) {
     data.origin=read<Vec3>(node,0xA0);
     // 1.10.163: mirror the player fire-node branch of Fill without firing.
     if(!reinterpret_cast<bool(*)(void*)>(read(read(player,0),0x470))(player))
-        data.origin=data.origin+Engine::ReadVec3(reinterpret_cast<void*>(Engine::Base()+0x5C08E30));
+        data.origin=data.origin+Engine::ReadVec3(reinterpret_cast<void*>(Engine::Base()+Offsets::OriginOffsetVector));
     Vec3 dir=read<Vec3>(player,0x720)-data.origin;
     auto camera=*reinterpret_cast<void**>(Engine::Base()+Offsets::g_playerCamera);
     const Vec3 axis=Normalize(read<Vec3>(node,0x80));
     if ((read<unsigned>(weapon,0x2A8)&(1<<19)) ||
-        reinterpret_cast<bool(*)(void*)>(Engine::Base()+0x124A670)(camera)) dir=axis;
+        reinterpret_cast<bool(*)(void*)>(Engine::Base()+Offsets::QFreeRotationMode)(camera)) dir=axis;
     else {
         if ((read<unsigned>(projectile,0xC0)&0x7F0000)==0x40000) {
             const auto diff=Engine::PlayerPosition(player)-data.origin;
@@ -208,7 +208,7 @@ void sample(Frame& f, Options settings) {
         auto model=read(equipped,0x20);
         if(model && read(model,0x88)==player) {
             // Same interpolation as +84258B..+8425C7, before per-shot multipliers.
-            const float cone=reinterpret_cast<float(*)(void*)>(Engine::Base()+0x842F40)(model);
+            const float cone=reinterpret_cast<float(*)(void*)>(Engine::Base()+Offsets::GetFireConeRadius)(model);
             if(std::isfinite(cone) && cone>=0) f.cone=cone;
         }
     }

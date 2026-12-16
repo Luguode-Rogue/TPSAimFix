@@ -197,17 +197,22 @@ namespace
     {
         const auto base = Engine::Base();
         auto* site = reinterpret_cast<std::uint8_t*>(base + Offsets::PlayerFillCall);
+        auto* launch = reinterpret_cast<std::uint8_t*>(base + Offsets::PlayerWeaponFireReturn - 5);
         // Only the weapon fire caller. Keep the original Fill, spread loop and
         // Projectile::Launch entry intact, including their unwind information.
-        constexpr std::uint8_t expected[]{ 0xE8, 0x45, 0xD7, 0xC7, 0x00, 0x84, 0xC0, 0x75, 0x21 };
-        if (std::memcmp(site, expected, sizeof(expected)) != 0) {
-            Log("TPSAimFix error: player fill call differs at +34D656, possible plugin conflict.");
+        auto callTarget = [](const std::uint8_t* p) -> std::uintptr_t {
+            if (p[0] != 0xE8) {
+                return 0;
+            }
+            const auto rel = *reinterpret_cast<const std::int32_t*>(p + 1);
+            return reinterpret_cast<std::uintptr_t>(p) + 5 + static_cast<std::intptr_t>(rel);
+        };
+        if (callTarget(site) != base + Offsets::LaunchDataFill || site[5] != 0x84 || site[6] != 0xC0 || site[7] != 0x75) {
+            Log("TPSAimFix error: player fill call differs at +%llX, possible plugin conflict.", static_cast<unsigned long long>(Offsets::PlayerFillCall));
             return false;
         }
-        auto* launch = reinterpret_cast<std::uint8_t*>(base + Offsets::PlayerWeaponFireReturn - 5);
-        constexpr std::uint8_t launchBytes[]{0xE8,0xDD,0xC8,0xC7,0};
-        if (std::memcmp(launch,launchBytes,5)!=0) {
-            Log("TPSAimFix error: launch caller conflict at +34D97E");
+        if (callTarget(launch) != base + Offsets::Projectile_Launch) {
+            Log("TPSAimFix error: launch caller conflict at +%llX", static_cast<unsigned long long>(Offsets::PlayerWeaponFireReturn - 5));
             return false;
         }
         const auto span = static_cast<SIZE_T>(launch+5-site);

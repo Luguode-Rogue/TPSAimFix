@@ -1,14 +1,11 @@
-set_xmakever("3.0.0")
-set_languages("c++23")
-set_arch("x64")
-set_runtimes("MT")
-add_rules("mode.releasedbg")
-includes("vendor/commonlibf4")
-set_project("TPSAimFix")
+local plugin_name = "TPSAimFix"
 
-target("TPSAimFix")
-    set_kind("shared")
+target(plugin_name)
+    add_rules("commonlibf4.plugin", {
+        author = "Luguode-Rogue",
+        description = "Third-person aim fix with NG/AE runtime support"
+    })
     add_deps("commonlibf4")
-    add_files("Plugin.cpp", "src/*.cpp")
-    set_targetdir("dist/F4SE/Plugins")
-    add_cxxflags("/utf-8", {force=true})
+    add_files("Plugin.cpp", "src/**.cpp")
+    add_defines("NOMINMAX")
+    add_syslinks("user32")

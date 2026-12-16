@@ -6,7 +6,7 @@
 
 namespace ShotTrace
 {
-    // Fallout4 1.10.163, RayCastWorld +822D90. Use the engine's closest-hit
+    // RayCastWorld (identified per runtime by Offsets::RayCastWorld). Use the engine's closest-hit
     // collector and a per-query layer mask, never modify global camera filters.
     struct Filter
     {
@@ -64,12 +64,12 @@ namespace ShotTrace
     inline bool Cast(void* world, Segment segment, Vec3 start, Vec3 end, Vec3& point, unsigned& layer, bool& hit)
     {
         const auto base = Engine::Base();
-        const auto filters = *reinterpret_cast<const std::uintptr_t*>(base + 0x58E0AD8);
+        const auto filters = *reinterpret_cast<const std::uintptr_t*>(base + Offsets::ShotTrace_Filters);
         auto* physics = *reinterpret_cast<void**>(reinterpret_cast<std::uintptr_t>(world) + 0x60);
         if (!filters || !physics) {
             return false;
         }
-        Filter filter{ base + 0x2C4CF58 };
+        Filter filter{ base + Offsets::HknpVtbl_CustomCollisionFilter };
         // The relocation segment runs back through the shooter's own pose.
         // Test geometry there, keep character volumes on the barrel segment
         // and include individual limbs on the two outward traces.
@@ -88,7 +88,7 @@ namespace ShotTrace
         if (segment == Segment::forward) {
             filter.layers |= bodies;
         }
-        const float scale = *reinterpret_cast<const float*>(base + 0x5A58970);
+        const float scale = *reinterpret_cast<const float*>(base + Offsets::ShotTrace_Scale);
         const Vec3 from = start * scale;
         const Vec3 delta = end * scale - from;
         const unsigned signs = (delta.x >= 0.0F ? 1u : 0u) |
@@ -98,12 +98,12 @@ namespace ShotTrace
         query.direction = { delta.x, delta.y, delta.z, 1.0F };
         query.inverse = { Inverse(delta.x), Inverse(delta.y), Inverse(delta.z),
             std::bit_cast<float>(0x3F000000u | signs) };
-        Collector closest{ base + 0x2C4A818 };
+        Collector closest{ base + Offsets::HknpVtbl_ClosestHitCollector };
         using Reset = void (*)(Collector*);
-        reinterpret_cast<Reset>(base + 0x273F0)(&closest);
+        reinterpret_cast<Reset>(reinterpret_cast<void**>(base + Offsets::HknpVtbl_ClosestHitCollector)[Offsets::Vtbl_HknpClosestHitCollector_Reset])(&closest);
 
         // Match the caller's Havok read-lock and thread context at +822F2F.
-        const auto tlsIndex = *reinterpret_cast<const unsigned*>(base + 0x67347B4);
+        const auto tlsIndex = *reinterpret_cast<const unsigned*>(base + Offsets::ShotTrace_TlsIndex);
         auto* tls = reinterpret_cast<std::uint8_t**>(__readgsqword(0x58))[tlsIndex];
         auto& context = *reinterpret_cast<unsigned*>(tls + 0x9C0);
         const unsigned previous = context;
@@ -112,11 +112,11 @@ namespace ShotTrace
         using CastRay = void (*)(void*, Query*, Collector*);
         context = 0x33;
         if (needLock) {
-            reinterpret_cast<Lock>(base + 0x1D6D8D0)(physics);
+            reinterpret_cast<Lock>(base + Offsets::HknpBSWorld_MarkForRead)(physics);
         }
-        reinterpret_cast<CastRay>(base + 0x151FC50)(physics, &query, &closest);
+        reinterpret_cast<CastRay>(base + Offsets::HknpWorld_CastRay)(physics, &query, &closest);
         if (needLock) {
-            reinterpret_cast<Lock>(base + 0x1D6D8F0)(physics);
+            reinterpret_cast<Lock>(base + Offsets::HknpBSWorld_UnmarkForRead)(physics);
         }
         context = previous;
         hit = closest.hit;
