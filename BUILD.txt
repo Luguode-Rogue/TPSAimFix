@@ -1,4 +1,4 @@
-CommonLibF4 · 0.7.3 · Fallout 4 1.10.163.0
+CommonLibF4 · 0.8.0 · OG / NG / AE 多版本测试版
 
 
 

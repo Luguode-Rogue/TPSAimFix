@@ -1,10 +1,14 @@
-# TPSAimFix 0.7.3｜第三人称瞄准修正
+# TPSAimFix 0.8.0｜第三人称瞄准修正
 
 ## 安装与升级
 
-适用于 Windows 版 Fallout 4 1.10.163，配套 F4SE 0.6.23 和 MCM 1.39。不支持次世代运行时。
+目标运行时为 Windows x64《辐射 4》1.10.163（OG）、1.10.984（NG）、1.11.221 和 1.11.240（AE）。请安装与游戏版本匹配的 F4SE 和 Address Library for F4SE Plugins，菜单需要 MCM。四个版本均待实机验收。
 
-退出游戏，用 MO2 安装名称含 CommonLibF4-1.10.163 的基础版 ZIP，启用后通过 F4SE 启动。无需 ESP。升级时只保留一份生效的 TPSAimFix.dll，停用旧版 DevOverlay 和单独的英文菜单覆盖包。已有个人设置可以保留。源码见 https://github.com/Luguode-Rogue/TPSAimFix 。
+退出游戏，用 MO2 安装名称含 CommonLibF4-OG-NG-AE 的测试版 ZIP，启用后通过 F4SE 启动。无需 ESP。升级时只保留一份生效的 TPSAimFix.dll，停用旧版 DevOverlay 和单独的英文菜单覆盖包。已有个人设置可以保留。源码见 https://github.com/Luguode-Rogue/TPSAimFix 。
+
+## 0.8.0 测试版
+
+合入 passed111 的多版本地址表和加载校验，沿用 0.7.3 的默认值与重置行为。反馈时请附游戏版本及 TPSAimFix.log。
 
 ## 0.7.3 更新
 
@@ -26,10 +30,10 @@
 
 ## English
 
-Includes English, Simplified Chinese and Russian MCM settings. Install the CommonLibF4-1.10.163 ZIP with MO2. Requires F4SE 0.6.23 and MCM 1.39 for the menu. Disable older standalone translations. Open MCM → 第三人称瞄准修正 → Settings → Dual Reticle → Show Impact Reticle. By default the ring appears during hip fire and aiming, even when aligned with the crosshair. Close the pause menu to apply changes.
+Includes English, Simplified Chinese and Russian MCM settings. Install the CommonLibF4-OG-NG-AE ZIP with MO2. Test build for 1.10.163 / 1.10.984 / 1.11.221 / 1.11.240. Requires matching F4SE and Address Library, plus MCM for the menu. Disable older standalone translations. Open MCM → 第三人称瞄准修正 → Settings → Dual Reticle → Show Impact Reticle. By default the ring appears during hip fire and aiming, even when aligned with the crosshair. Close the pause menu to apply changes.
 
 ## Русский
 
-Меню MCM доступно на русском, английском и упрощённом китайском. Установите архив CommonLibF4-1.10.163 через MO2. Требуется F4SE 0.6.23, для меню — MCM 1.39. Отключите старые отдельные переводы. Откройте MCM → 第三人称瞄准修正 → Настройки → Дополнительный прицел → Показывать точку попадания. По умолчанию кольцо видно при стрельбе от бедра и при прицеливании, даже если оно совпадает с основным прицелом. Закройте меню паузы, чтобы применить изменения.
+Меню MCM доступно на русском, английском и упрощённом китайском. Установите архив CommonLibF4-OG-NG-AE через MO2. Тестовая версия для 1.10.163 / 1.10.984 / 1.11.221 / 1.11.240. Нужны соответствующие версии F4SE и Address Library, для меню — MCM. Отключите старые отдельные переводы. Откройте MCM → 第三人称瞄准修正 → Настройки → Дополнительный прицел → Показывать точку попадания. По умолчанию кольцо видно при стрельбе от бедра и при прицеливании, даже если оно совпадает с основным прицелом. Закройте меню паузы, чтобы применить изменения.
 
 English MCM translation based on the contribution by Shadow0fTheWind.

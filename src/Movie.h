@@ -16,9 +16,9 @@ public:
     GFxValue(unsigned n):type(4),integer(n){}
     GFxValue(bool v):type(2),integer(v){}
     GFxValue(const char* s):type(6),string(s){}
-    GFxValue(const GFxValue& v):api(v.api),type(v.type),object(v.object),extra(v.extra) { manage(0x20B9C30); }
+    GFxValue(const GFxValue& v):api(v.api),type(v.type),object(v.object),extra(v.extra) { manage(Offsets::GFx_ObjectAddRef); }
     GFxValue& operator=(const GFxValue&)=delete;
-    ~GFxValue() { manage(0x20B9C80); }
+    ~GFxValue() { manage(Offsets::GFx_ObjectRelease); }
     void manage(unsigned addr) {
         if(type&64) reinterpret_cast<void(*)(void*,GFxValue*,void*)>(Engine::Base()+addr)(api,this,object);
     }
@@ -35,17 +35,17 @@ public:
     }
     bool get(const char* key,GFxValue& v) const {
         using Fn=bool(*)(void*,void*,const char*,GFxValue*,bool);
-        return valid() && reinterpret_cast<Fn>(Engine::Base()+0x20A8060)(api,object,key,&v,kind()==10);
+        return valid() && reinterpret_cast<Fn>(Engine::Base()+Offsets::GFx_GetMember)(api,object,key,&v,kind()==10);
     }
     double num(const char* key) const { GFxValue v; return get(key,v)?v.number():NAN; }
     bool set(const char* key,const GFxValue& v) const {
         using Fn=bool(*)(void*,void*,const char*,const GFxValue*,bool);
-        return valid() && reinterpret_cast<Fn>(Engine::Base()+0x20D05E0)(api,object,key,&v,kind()==10);
+        return valid() && reinterpret_cast<Fn>(Engine::Base()+Offsets::GFx_SetMember)(api,object,key,&v,kind()==10);
     }
     bool call(const char* key,std::initializer_list<GFxValue> args={},GFxValue* out=nullptr) const {
         using Fn=bool(*)(void*,void*,GFxValue*,const char*,const GFxValue*,UInt64,bool);
         GFxValue result;
-        return valid() && reinterpret_cast<Fn>(Engine::Base()+0x20B1D20)(api,object,out?out:&result,key,args.begin(),args.size(),kind()==10);
+        return valid() && reinterpret_cast<Fn>(Engine::Base()+Offsets::GFx_Invoke)(api,object,out?out:&result,key,args.begin(),args.size(),kind()==10);
     }
 };
 static_assert(sizeof(GFxValue)==0x20);
@@ -77,7 +77,7 @@ struct Movie {
             return false;
         }
         using Invoke=bool(*)(void*,void*,GFxValue*,const char*,GFxValue*,UInt64,bool);
-        const bool ok=reinterpret_cast<Invoke>(Engine::Base()+0x20B1D20)(
+        const bool ok=reinterpret_cast<Invoke>(Engine::Base()+Offsets::GFx_Invoke)(
             target.api,target.object,nullptr,"addEventListener",args,2,target.kind()==10);
         Log("HUD addEventListener target=%X event=%X function=%X result=%d",target.type,args[0].type,args[1].type,ok);
         return ok;

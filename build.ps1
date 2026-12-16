@@ -31,7 +31,7 @@ try {
     Copy-Item 'F4SE/Plugins/TPSAimFix.ini' $plugins
     Copy-Item 'MCM' $stage -Recurse -Force
     Copy-Item 'README.zh-CN.md' $docs
-    $archive = Join-Path $PSScriptRoot 'Packages/TPSAimFix-0.7.3-CommonLibF4-1.10.163.zip'
+    $archive = Join-Path $PSScriptRoot 'Packages/TPSAimFix-0.8.0-CommonLibF4-OG-NG-AE.zip'
     Compress-Archive -Path "$stage/*" -DestinationPath $archive -Force
     Get-FileHash $archive
 } finally { Pop-Location }
